@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 246 244 240;
+    --surface: 255 255 255;
+    --surface-2: 240 237 231;
+    --foreground: 22 21 20;
+    --muted: 104 100 94;
+    --subtle: 150 145 138;
+    --line: 30 24 16;
+    --gold: 156 122 62;
+    --teal: 13 148 136;
+    --crimson: 178 52 60;
+    --amber: 194 128 22;
+    --glow: 156 122 62;
+    --shadow: 60 40 10;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 11 13 16;
+    --surface: 19 20 23;
+    --surface-2: 27 28 32;
+    --foreground: 238 233 224;
+    --muted: 150 146 138;
+    --subtle: 98 96 92;
+    --line: 255 248 235;
+    --gold: 201 166 107;
+    --teal: 45 212 191;
+    --crimson: 205 82 88;
+    --amber: 232 172 78;
+    --glow: 201 166 107;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: rgb(var(--line) / 0.08);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Warm graphite wash + grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgb(var(--glow) / 0.07), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgb(var(--glow) / 0.04), transparent 60%);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--gold));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgb(var(--gold) / 0.3);
+  }
+
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, fill 0.35s ease !important;
+  }
+}
+
+@layer components {
+  .glass {
+    position: relative;
+    background: linear-gradient(180deg, rgb(var(--surface) / 0.78), rgb(var(--surface) / 0.55));
+    border: 1px solid rgb(var(--line) / 0.08);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.035),
+      0 1px 2px rgb(var(--shadow) / 0.18),
+      0 12px 32px -18px rgb(var(--shadow) / 0.45);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line) / 0.15) transparent;
+  }
+}
+
+/* MapLibre theming — default controls hidden; attribution kept (licence) but restyled to the glass UI */
+.maplibregl-map {
+  font-family: var(--font-inter);
+  background: rgb(var(--surface-2));
+}
+.maplibregl-ctrl-top-left,
+.maplibregl-ctrl-top-right,
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl-logo {
+  display: none;
+}
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+  margin: 0 !important;
+  background: rgb(var(--surface) / 0.7) !important;
+  color: rgb(var(--subtle));
+  font-size: 9px;
+  line-height: 1.5;
+  backdrop-filter: blur(6px);
+}
+.maplibregl-ctrl-attrib a {
+  color: rgb(var(--muted)) !important;
+}
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 18px;
+  padding: 0 22px 0 0 !important;
+  border-radius: 9px 0 0 0 !important;
+}
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button {
+  width: 18px;
+  height: 18px;
+  top: 0;
+  right: 0;
+  background-size: 14px;
+}
+.dark .maplibregl-ctrl-attrib-button {
+  filter: invert(0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

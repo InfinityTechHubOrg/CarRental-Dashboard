@@ -1,8 +1,6 @@
 import { VehicleDetail } from "@/components/vehicles/vehicle-detail";
 import { createSeed } from "@/lib/mock/seed";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return createSeed(Date.now()).vehicleIds.map((id) => ({ id }));
 }

@@ -3,7 +3,7 @@ const basePath = isProd ? '/CarRental-Dashboard' : '';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',                       // static HTML build into /out
+  ...(isProd && { output: 'export' }),    // static HTML build into /out (prod only; breaks dynamic routes in next dev)
   basePath,
   assetPrefix: isProd ? '/CarRental-Dashboard/' : '',
   env: { NEXT_PUBLIC_BASE_PATH: basePath }, // .env.production is gitignored, so CI needs this

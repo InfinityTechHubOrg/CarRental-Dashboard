@@ -1,4 +1,5 @@
 import type { Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
+import { withBase } from "@/lib/assetPath";
 
 export type MapVariant = "positron" | "liberty";
 
@@ -11,7 +12,7 @@ export const MAP_FLAGS = {
 };
 
 /** Absolute URL of the worker copied to /public (MapLibre v6 can't find it on its own under webpack). */
-export const workerUrl = () => `${window.location.origin}/maplibre-gl-worker.mjs`;
+export const workerUrl = () => `${window.location.origin}${withBase("/maplibre-gl-worker.mjs")}`;
 
 export const STYLE_URLS: Record<MapVariant, string> = {
   positron: "https://tiles.openfreemap.org/styles/positron",
@@ -42,7 +43,7 @@ export function applyDarkTheme(map: MapLibreMap) {
   const set = (id: string, prop: string, value: unknown) => {
     if (!map.getLayer(id)) return;
     try {
-      map.setPaintProperty(id, prop, value);
+      (map as unknown as { setPaintProperty(l: string, p: string, v: unknown): void }).setPaintProperty(id, prop, value);
     } catch (e) {
       console.warn("MAP recolor skipped", id, prop, e);
     }

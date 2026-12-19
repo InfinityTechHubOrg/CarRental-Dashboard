@@ -1,7 +1,7 @@
-import { AlertTriangle, Banknote, KeyRound, Lock, MessageSquare, ReceiptText, Undo2, Unlock } from "lucide-react";
+import { AlertTriangle, Banknote, KeyRound, Lock, MessageSquare, ReceiptText, Undo2, Unlock, type LucideIcon } from "lucide-react";
 import type { ActivityKind } from "@/types";
 
-export const EVENT_META: Record<ActivityKind, { icon: React.ComponentType<{ className?: string; strokeWidth?: number }>; tone: string }> = {
+export const EVENT_META: Record<ActivityKind, { icon: LucideIcon; tone: string }> = {
   pickup: { icon: KeyRound, tone: "text-gold bg-gold/10" },
   return: { icon: Undo2, tone: "text-foreground/80 bg-line/[0.06]" },
   fine: { icon: ReceiptText, tone: "text-amber bg-amber/10" },
